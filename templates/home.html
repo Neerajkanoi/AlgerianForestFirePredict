@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Algerian Forest Fire Prediction</title>
+    <!-- Use Inter font for a modern look -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #0f172a;
+            --container-bg: rgba(30, 41, 59, 0.7);
+            --text-color: #f8fafc;
+            --input-bg: rgba(15, 23, 42, 0.6);
+            --border-color: rgba(148, 163, 184, 0.2);
+            --accent-color: #3b82f6;
+            --accent-hover: #2563eb;
+            --glass-blur: blur(16px);
+        }
+
+        body {
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%);
+            color: var(--text-color);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 0;
+            padding: 2rem;
+            box-sizing: border-box;
+        }
+
+        .container {
+            background: var(--container-bg);
+            backdrop-filter: var(--glass-blur);
+            -webkit-backdrop-filter: var(--glass-blur);
+            border: 1px solid var(--border-color);
+            border-radius: 24px;
+            padding: 3rem;
+            width: 100%;
+            max-width: 800px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+            animation: fadeIn 0.6s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        h1 {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+            background: linear-gradient(to right, #60a5fa, #c084fc);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: 700;
+        }
+
+        p.subtitle {
+            text-align: center;
+            color: #94a3b8;
+            margin-bottom: 3rem;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .input-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        label {
+            font-size: 0.875rem;
+            font-weight: 500;
+            color: #cbd5e1;
+            letter-spacing: 0.025em;
+        }
+
+        input {
+            background: var(--input-bg);
+            border: 1px solid var(--border-color);
+            color: white;
+            padding: 0.875rem 1rem;
+            border-radius: 12px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            outline: none;
+        }
+
+        input::placeholder {
+            color: #64748b;
+        }
+
+        input:focus {
+            border-color: var(--accent-color);
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);
+            background: rgba(15, 23, 42, 0.8);
+        }
+
+        .submit-btn {
+            grid-column: 1 / -1;
+            background: var(--accent-color);
+            color: white;
+            border: none;
+            padding: 1rem;
+            border-radius: 12px;
+            font-size: 1.125rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 1rem;
+        }
+
+        .submit-btn:hover {
+            background: var(--accent-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px -10px rgba(59, 130, 246, 0.5);
+        }
+
+        .submit-btn:active {
+            transform: translateY(0);
+        }
+
+        .result {
+            margin-top: 2.5rem;
+            padding: 1.5rem;
+            border-radius: 16px;
+            background: rgba(74, 222, 128, 0.1);
+            border: 1px solid rgba(74, 222, 128, 0.2);
+            text-align: center;
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: #4ade80;
+            animation: fadeIn 0.4s ease-out;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <h1>FWI Prediction</h1>
+        <p class="subtitle">Algerian Forest Fire Dataset - Machine Learning Prediction</p>
+
+        <!-- The form will submit a POST request to the /predictdata route in your Flask app -->
+        <form action="/predictdata" method="POST">
+            <div class="form-grid">
+                <div class="input-group">
+                    <label for="Temperature">Temperature (°C)</label>
+                    <input type="text" id="Temperature" name="Temperature" placeholder="e.g. 35" required>
+                </div>
+
+                <div class="input-group">
+                    <label for="RH">Relative Humidity (%)</label>
+                    <input type="text" id="RH" name="RH" placeholder="e.g. 65" required>
+                </div>
+
+                <div class="input-group">
+                    <label for="Ws">Wind Speed (km/h)</label>
+                    <input type="text" id="Ws" name="Ws" placeholder="e.g. 15" required>
+                </div>
+
+                <div class="input-group">
+                    <label for="Rain">Rain (mm)</label>
+                    <input type="text" id="Rain" name="Rain" placeholder="e.g. 0.0" required>
+                </div>
+
+                <div class="input-group">
+                    <label for="FFMC">FFMC Index</label>
+                    <input type="text" id="FFMC" name="FFMC" placeholder="e.g. 85.5" required>
+                </div>
+
+                <div class="input-group">
+                    <label for="DMC">DMC Index</label>
+                    <input type="text" id="DMC" name="DMC" placeholder="e.g. 25.4" required>
+                </div>
+
+                <div class="input-group">
+                    <label for="ISI">ISI Index</label>
+                    <input type="text" id="ISI" name="ISI" placeholder="e.g. 7.5" required>
+                </div>
+
+                <div class="input-group">
+                    <label for="Classes">Classes</label>
+                    <input type="text" id="Classes" name="Classes" placeholder="0 or 1" required>
+                </div>
+
+                <div class="input-group">
+                    <label for="Region">Region</label>
+                    <input type="text" id="Region" name="Region" placeholder="0 or 1" required>
+                </div>
+
+                <button type="submit" class="submit-btn">Predict FWI</button>
+            </div>
+        </form>
+
+        <!-- This block will render the prediction result if passed from Flask -->
+        {% if result %}
+        <div class="result">
+            THE FWI PREDICTION IS: {{ result }}
+        </div>
+        {% endif %}
+    </div>
+
+</body>
+
+</html>
